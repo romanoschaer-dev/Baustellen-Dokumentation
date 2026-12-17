@@ -36,7 +36,10 @@ function formatCellNum(val: string): string {
   return formatNumber(parseDecimal(val));
 }
 
-const GHELMA_LOGO_PATH = '/assets/aistudio/image_15b2b63c.png';
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const GHELMA_LOGO_PATH = `${BASE_URL}assets/aistudio/image_15b2b63c.png`;
 let cachedGhelmaLogoDataUrl: string | null = null;
 let logoLoadPromise: Promise<string | null> | null = null;
 
